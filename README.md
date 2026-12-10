@@ -34,15 +34,73 @@ The maximum possible groupings of adjacent ones are already shown in the figure.
 
 **Procedure**
 
-/* write all the steps invloved */
+1.Type the program in Quartus software.
+
+2.Compile and run the program.
+
+3.Generate the RTL schematic and save the logic diagram.
+
+4.Create nodes for inputs and outputs to generate the timing diagram.
+
+5.For different input combinations generate the timing diagram.
+
+
+Developed By: Lakshmi pavithra M
+
+Register Number: 212225220055
 
 **PROGRAM**
+```
+module exp04(q, qb, j, k, clock, reset);
 
-/* Program for flipflops and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
-*/
+input j, k, clock, reset;
+output reg q, qb;
+
+always @(posedge clock)
+begin
+    if (!reset)
+    begin
+        q <= 0;
+        qb <= 1;
+    end
+    else
+    begin
+        if (j == 0 && k == 0)
+        begin
+            q <= q;
+            qb <= qb;
+        end
+        else if (j == 0 && k == 1)
+        begin
+            q <= 0;
+            qb <= 1;
+        end
+        else if (j == 1 && k == 0)
+        begin
+            q <= 1;
+            qb <= 0;
+        end
+        else if (j == 1 && k == 1)
+        begin
+            q <= ~q;
+            qb <= ~qb;
+        end
+    end
+end
+
+endmodule
+```
 
 **RTL LOGIC FOR FLIPFLOPS**
 
+<img width="1387" height="697" alt="image" src="https://github.com/user-attachments/assets/6504d82f-24b1-46a8-94cd-2202cefcc24d" />
+
+
 **TIMING DIGRAMS FOR FLIP FLOPS**
 
-**RESULTS**
+<img width="1555" height="812" alt="image" src="https://github.com/user-attachments/assets/1d43af1d-876c-4a7e-bbb7-2bfc41097847" />
+
+
+**RESULT**
+
+Thus, the JK Flip-Flop was successfully implemented using Verilog HDL with an if-else behavioral description, and its functionality was verified according to the JK flip-flop functional table.
